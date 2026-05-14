@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<p>
+    This web application is used to manage building maintenance information,
+    including customers, bookings, rooms, equipment, and staff.
+</p>
+
+<div class="cards">
+    {% for item in table_data %}
+    <div class="card">
+        <h2>{{ item.name }}</h2>
+        <p>{{ item.title }}</p>
+        <p><strong>Total Records:</strong> {{ item.count }}</p>
+        <a class="btn" href="{{ url_for('view_table', table_name=item.name) }}">Open</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
